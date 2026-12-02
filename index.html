@@ -141,6 +141,15 @@ textarea.campo{resize:vertical;min-height:120px;line-height:1.45}
 .toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top,0px));z-index:10;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;text-align:center}
 .toast[hidden]{display:none}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+
+/* iPad e Mac (2 dicembre): tutto più grande; da 1000 px i negozi della lista stanno su due colonne */
+@media (min-width:760px){ main{max-width:620px;zoom:1.18} .dock{max-width:620px;zoom:1.18} }
+@media (min-width:1000px){
+  main{max-width:1000px;zoom:1.12} .dock{max-width:1000px;zoom:1.12}
+  .stack.negozi{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  .stack.negozi > :not(.card){grid-column:1 / -1}
+  main:not(:has(.stack.negozi)){max-width:680px}
+}
 </style>
 <style>html{touch-action:manipulation;-webkit-text-size-adjust:100%}</style></head>
 <body>
@@ -656,7 +665,7 @@ var firebaseConfig = {
 
   function viewSpesa(){
     var lista = items.filter(function(i){ return i.inLista; });
-    var box = h('div', {class:'stack'});
+    var box = h('div', {class:'stack negozi'});
     if (!lista.length){
       box.append(formExtra());
       box.append(h('div', {class:'vuoto'},
